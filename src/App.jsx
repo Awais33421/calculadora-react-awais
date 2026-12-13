@@ -1,4 +1,5 @@
 import Display from './components/Display'
+
 function App() {
   return (
     <div className="container">
@@ -7,7 +8,7 @@ function App() {
         <button className="col-2">C</button>
         <button>←</button>
         <button className="operador">%</button>
-        <button className="numero">7</button>
+        <Boton texto="7" className="numero" />
         <button className="numero">8</button>
         <button className="numero">9</button>
         <button className="operador">X</button>
