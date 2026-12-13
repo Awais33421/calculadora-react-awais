@@ -6,16 +6,24 @@ import Boton from './components/Boton'
 
 function App() {
   const [pantalla, setPantalla] = useState('')
-  const borrarTodo = () => {
-  setPantalla('')
-}
 
 const borrarUltimo = () => {
   setPantalla(pantalla.slice(0, -1))
 }
+const borrarTodo = () => {
+  setPantalla('')
+  setAnterior('')
+}
+
+const calcular = () => {
+  const resultado = eval(pantalla)
+  setAnterior(pantalla)
+  setPantalla(String(resultado))
+}
   const agregar = (valor) => {
   setPantalla(pantalla + valor)
 }
+const [anterior, setAnterior] = useState('')
   return (
     <Layout>
       <Display actual={pantalla} />
@@ -38,6 +46,7 @@ const borrarUltimo = () => {
       <Boton texto="+" className="operador" manejarClick={() => agregar('+')} />
       <Boton texto="0" className="col-2 numero" manejarClick={() => agregar('0')}/>
       <Boton texto="." className="numero" />
+      <Boton texto="=" className="operador" manejarClick={calcular} />
       <Boton texto="=" className="operador" /> 
     </Layout>
   )
