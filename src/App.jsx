@@ -16,9 +16,14 @@ const borrarTodo = () => {
 }
 
 const calcular = () => {
-  const resultado = eval(pantalla)
-  setAnterior(pantalla)
-  setPantalla(String(resultado))
+  try {
+    if (pantalla === '') throw new Error('Pantalla vacía')
+    const resultado = eval(pantalla)
+    setAnterior(pantalla)
+    setPantalla(String(resultado))
+  } catch {
+    setPantalla('Error')
+  }
 }
   const agregar = (valor) => {
   setPantalla(pantalla + valor)
@@ -26,7 +31,7 @@ const calcular = () => {
 const [anterior, setAnterior] = useState('')
   return (
     <Layout>
-      <Display actual={pantalla} />
+     <Display anterior={anterior} actual={pantalla} />
   <Boton texto="C" className="col-2" manejarClick={borrarTodo} />
       <Boton texto="←" manejarClick={borrarUltimo} />
       <Boton texto="%" className="operador" manejarClick={() => agregar('/')} />
