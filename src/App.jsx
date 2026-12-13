@@ -1,11 +1,9 @@
+import Display from './components/Display'
 function App() {
   return (
     <div className="container">
       <div className="calculadora">
-        <div className="display">
-          <div id="valor-anterior"></div>
-          <div id="valor-actual"></div>
-        </div>
+        <Display anterior="12 +" actual="7" />
         <button className="col-2">C</button>
         <button>←</button>
         <button className="operador">%</button>
