@@ -6,55 +6,55 @@ import Boton from './components/Boton'
 
 function App() {
   const [pantalla, setPantalla] = useState('')
+  const [anterior, setAnterior] = useState('')
 
-const borrarUltimo = () => {
-  setPantalla(pantalla.slice(0, -1))
-}
-const borrarTodo = () => {
-  setPantalla('')
-  setAnterior('')
-}
-
-const calcular = () => {
-  try {
-    if (pantalla === '') throw new Error('Pantalla vacía')
-    const resultado = eval(pantalla)
-    setAnterior(pantalla)
-    setPantalla(String(resultado))
-  } catch {
-    setPantalla('Error')
-  }
-}
   const agregar = (valor) => {
-  setPantalla(pantalla + valor)
-}
-const [anterior, setAnterior] = useState('')
+    setPantalla(pantalla + valor)
+  }
+
+  const borrarTodo = () => {
+    setPantalla('')
+    setAnterior('')
+  }
+
+  const borrarUltimo = () => {
+    setPantalla(pantalla.slice(0, -1))
+  }
+
+  const calcular = () => {
+    try {
+      if (pantalla === '') throw new Error('Pantalla vacía')
+      const resultado = eval(pantalla)
+      setAnterior(pantalla)
+      setPantalla(String(resultado))
+    } catch {
+      setPantalla('Error')
+    }
+  }
+
   return (
     <Layout>
-     <Display anterior={anterior} actual={pantalla} />
-  <Boton texto="C" className="col-2" manejarClick={borrarTodo} />
+      <Display anterior={anterior} actual={pantalla} />
+      <Boton texto="C" className="col-2" manejarClick={borrarTodo} />
       <Boton texto="←" manejarClick={borrarUltimo} />
       <Boton texto="%" className="operador" manejarClick={() => agregar('/')} />
-     <Boton texto="7" className="numero" manejarClick={() => agregar('7')} />
-      <Boton texto="8" className="numero" manejarClick={() => agregar('8')}/>
-      <Boton texto="9" className="numero" manejarClick={() => agregar('9')}/>
-<Boton texto="X" className="operador" manejarClick={() => agregar('*')} />
-      <Boton texto="4" className="numero" manejarClick={() => agregar('4')}/>
-      <Boton texto="5" className="numero" manejarClick={() => agregar('5')}/>
-      <Boton texto="6" className="numero" manejarClick={() => agregar('8')}/>
-
-     <Boton texto="-" className="operador" manejarClick={() => agregar('-')} />
-
-      <Boton texto="1" className="numero" manejarClick={() => agregar('1')}/>
-      <Boton texto="2" className="numero" manejarClick={() => agregar('2')}/>
-      <Boton texto="3" className="numero" manejarClick={() => agregar('3')}/>
+      <Boton texto="7" className="numero" manejarClick={() => agregar('7')} />
+      <Boton texto="8" className="numero" manejarClick={() => agregar('8')} />
+      <Boton texto="9" className="numero" manejarClick={() => agregar('9')} />
+      <Boton texto="X" className="operador" manejarClick={() => agregar('*')} />
+      <Boton texto="4" className="numero" manejarClick={() => agregar('4')} />
+      <Boton texto="5" className="numero" manejarClick={() => agregar('5')} />
+      <Boton texto="6" className="numero" manejarClick={() => agregar('6')} />
+      <Boton texto="-" className="operador" manejarClick={() => agregar('-')} />
+      <Boton texto="1" className="numero" manejarClick={() => agregar('1')} />
+      <Boton texto="2" className="numero" manejarClick={() => agregar('2')} />
+      <Boton texto="3" className="numero" manejarClick={() => agregar('3')} />
       <Boton texto="+" className="operador" manejarClick={() => agregar('+')} />
-      <Boton texto="0" className="col-2 numero" manejarClick={() => agregar('0')}/>
-      <Boton texto="." className="numero" />
+      <Boton texto="0" className="col-2 numero" manejarClick={() => agregar('0')} />
+      <Boton texto="." className="numero" manejarClick={() => agregar('.')} />
       <Boton texto="=" className="operador" manejarClick={calcular} />
-      <Boton texto="=" className="operador" /> 
     </Layout>
   )
 }
 
-export default Apps
+export default App
