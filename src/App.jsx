@@ -1,31 +1,33 @@
+import { useState } from 'react'
+import Layout from './components/Layout'
 import Display from './components/Display'
+import Boton from './components/Boton'
 
 function App() {
+  const [pantalla, setPantalla] = useState('')
   return (
-    <div className="container">
-      <div className="calculadora">
-        <Display anterior="12 +" actual="7" />
-        <button className="col-2">C</button>
-        <button>←</button>
-        <button className="operador">%</button>
-        <Boton texto="7" className="numero" />
-        <button className="numero">8</button>
-        <button className="numero">9</button>
-        <button className="operador">X</button>
-        <button className="numero">4</button>
-        <button className="numero">5</button>
-        <button className="numero">6</button>
-        <button className="operador">-</button>
-        <button className="numero">1</button>
-        <button className="numero">2</button>
-        <button className="numero">3</button>
-        <button className="operador">+</button>
-        <button className="col-2 numero">0</button>
-        <button className="numero">.</button>
-        <button className="operador">=</button>
-      </div>
-    </div>
+    <Layout>
+      <Display actual={pantalla} />
+      <Boton texto="C" className="col-2" />
+      <Boton texto="←" />
+      <Boton texto="%" className="operador" />
+      <Boton texto="7" className="numero" />
+      <Boton texto="8" className="numero" />
+      <Boton texto="9" className="numero" />
+      <Boton texto="X" className="operador" />
+      <Boton texto="4" className="numero" />
+      <Boton texto="5" className="numero" />
+      <Boton texto="6" className="numero" />
+      <Boton texto="-" className="operador" />
+      <Boton texto="1" className="numero" />
+      <Boton texto="2" className="numero" />
+      <Boton texto="3" className="numero" />
+      <Boton texto="+" className="operador" />
+      <Boton texto="0" className="col-2 numero" />
+      <Boton texto="." className="numero" />
+      <Boton texto="=" className="operador" />
+    </Layout>
   )
 }
 
-export default App
+export default Apps
